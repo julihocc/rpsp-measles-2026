@@ -44,12 +44,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
 import statsmodels.api as sm
 from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analyze_north_america as ana  # noqa: E402
 import check_who_series as cws  # noqa: E402
+
+sns.set_style("whitegrid", rc={"font.sans-serif": ["DejaVu Sans"]})
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -150,9 +153,14 @@ def fit_phase(s: pd.Series) -> dict:
     res = glm_fit(s)
     r, se = float(res.params[1]), float(res.bse[1])
     q = stats.t.ppf(0.975, n - 2)
-    out.update({"r_per_day": r, "r_ci": [r - q * se, r + q * se], "dispersion": float(res.scale),
-                "R_by_Tg": {str(tg): float(np.exp(r * tg)) for tg in TG_DAYS},
-                "R_Tg12_ci": [float(np.exp((r - q * se) * 12)), float(np.exp((r + q * se) * 12))]})
+    out.update({
+        "r_per_day": round(r, 8),
+        "r_ci": [round(r - q * se, 8), round(r + q * se, 8)],
+        "dispersion": round(float(res.scale), 8),
+        "R_by_Tg": {str(tg): round(float(np.exp(r * tg)), 8) for tg in TG_DAYS},
+        "R_Tg12_ci": [round(float(np.exp((r - q * se) * 12)), 8),
+                      round(float(np.exp((r + q * se) * 12)), 8)],
+    })
     return out
 
 
@@ -185,10 +193,10 @@ def pct_week(r: float) -> float:
 
 def write_table(path: Path, caption: str, label: str, header: list[str], rows: list[list[str]],
                 cols: str, note: str | None = None, wide: bool = False) -> None:
-    """LaTeX table; `wide` spans the full page width (adjustwidth with \\extralength)."""
-    lines = ["\\begin{table}[H]"]
+    """LaTeX table; `wide` tightens column padding for wider tables."""
+    lines = ["\\begin{table}[htbp]"]
     if wide:
-        lines += ["\\begin{adjustwidth}{-\\extralength}{0cm}", "\\setlength{\\tabcolsep}{4pt}"]
+        lines += ["\\setlength{\\tabcolsep}{4pt}"]
     lines += [f"\\caption{{{caption}\\label{{{label}}}}}", "\\centering", "\\small",
               f"\\begin{{tabular}}{{{cols}}}", "\\toprule",
               " & ".join(f"\\textbf{{{h}}}" for h in header) + "\\\\", "\\midrule"]
@@ -196,8 +204,6 @@ def write_table(path: Path, caption: str, label: str, header: list[str], rows: l
     lines += ["\\bottomrule", "\\end{tabular}"]
     if note:
         lines += ["\\par\\smallskip", "{\\raggedright\\footnotesize " + note + "\\par}"]
-    if wide:
-        lines += ["\\end{adjustwidth}"]
     lines += ["\\end{table}", ""]
     path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
@@ -318,8 +324,10 @@ def main(data_dir: Path = DATA, out_dir: Path = RESULTS) -> None:
             s_txt = "--"
         elif s["first"] == r["first"] and s["last"] == r["last"]:
             s_txt = "same"
-        else:
+        elif "r_per_day" in s:
             s_txt = f"{signed(pct_week(s['r_per_day']))} ({phase_label(s['last'])})"
+        else:
+            raise ValueError(f"Sensitivity phase with fewer than three months: {s}")
         first_of_country = r is main_rows[0] or r["country"] != prev
         tex_rows.append([r["country"] if first_of_country else "",
                          f"{r['wave']}, {r['phase']}", months, str(r["n_months"]),
@@ -365,7 +373,7 @@ def main(data_dir: Path = DATA, out_dir: Path = RESULTS) -> None:
         for r in [x for x in main_rows if x["iso"] == iso]:
             seg = s.iloc[r["i0"] : r["i1"] + 1]  # the same months as the fit in the table
             color = "tab:red" if r["phase"].startswith("growth") else "tab:blue"
-            ax.plot(mid_month(seg.index), glm_fit(seg).fittedvalues + 1, "-", color=color, lw=2.2, alpha=0.8)
+            ax.plot(mid_month(seg.index), glm_fit(seg).fittedvalues + 1, "-", color=color, lw=2.2)
         ax.axvspan(pd.Timestamp("2026-08-01"), pd.Timestamp("2026-10-01"), color="0.85", zorder=0)
         ax.set_yscale("log")
         ax.set_ylabel("Cases + 1 (log scale)")

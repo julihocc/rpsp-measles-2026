@@ -39,7 +39,7 @@ FIRST_YEAR, LAST_YEAR = 1980, 2024
 SEED = 20261101
 PERIODS = [(1980, 1989), (1990, 1999), (2000, 2009), (2010, 2019), (2020, 2024)]
 
-sns.set_style("whitegrid")
+sns.set_style("whitegrid", rc={"font.sans-serif": ["DejaVu Sans"]})
 
 
 def snapshot_file(prefix: str, snapshot: str, data_dir: Path = DATA) -> Path:
@@ -109,25 +109,6 @@ def tex_num(v: float) -> str:
 
 def tex_ci(lo: float, hi: float) -> str:
     return f"$[{round(lo, 2) + 0.0:.2f}, {round(hi, 2) + 0.0:.2f}]$"
-
-
-def extremes(s: pd.Series, how: str) -> str:
-    """Extreme value of a series with every year it occurs (ties listed)."""
-    v = s.min() if how == "min" else s.max()
-    years = [int(y) for y in s.index[s == v]]
-    if len(years) > 3:
-        return f"{v:.0f} ({len(years)} years, latest {max(years)})"
-    return f"{v:.0f} ({', '.join(map(str, years))})"
-
-
-def missing_years(years: set, span: set) -> str:
-    """Years absent from a series' span, summarised when there are many."""
-    gaps = sorted(span - years)
-    if not gaps:
-        return "none"
-    if len(gaps) > 5:
-        return f"{len(gaps)} years in {gaps[0]}--{gaps[-1]}"
-    return ", ".join(map(str, gaps))
 
 
 def spearman_row(years, x, y, rng, block=3) -> dict:
@@ -220,7 +201,6 @@ def frames(inp: dict) -> dict:
         "rate": cases[COUNTRIES] / popw[COUNTRIES] * 1e5,
         "rate_cdc": cdc / popw["United States"] * 1e5,
         "v1": inp["mcv1"].pivot(index="Year", columns="Entity", values="value"),
-        "v2": inp["mcv2"].pivot(index="Year", columns="Entity", values="value"),
         "case_series": [(c, cases[c]) for c in COUNTRIES] + [("United States (US series)", cdc)],
     }
 
@@ -344,16 +324,16 @@ def write_shared_outputs(res: dict, fr: dict, out_dir: Path) -> None:
     cases, cdc, popw = fr["cases"], fr["cdc"], fr["popw"]
     fig, ax = plt.subplots(figsize=(12, 6))
     for c in COUNTRIES:
-        s = cases[c].dropna()
+        s = cases[c]
         ax.plot(s.index, (s.values + 1) / popw.loc[s.index, c].values * 1e5, marker="o", ms=3,
                 label=f"{c} (WHO series)")
-    s = cdc.dropna()
+    s = cdc
     ax.plot(s.index, (s.values + 1) / popw.loc[s.index, "United States"].values * 1e5, ls="--", color="k",
             lw=1.2, label="United States (OWID US series)")
     ax.set_yscale("log")
     ax.set_xlabel("Year")
     ax.set_ylabel("(Reported cases + 1) per 100 000 (log scale)")
-    ax.legend()
+    ax.legend(framealpha=1)
     fig.tight_layout()
     save_figure(fig, fig_dir / "fig_cases_per100k.pdf")
 
