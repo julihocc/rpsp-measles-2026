@@ -946,6 +946,435 @@
       ]
     }
   ],
+  "peak_rule_sensitivity": {
+    "min_cases": [
+      50,
+      100,
+      200,
+      300,
+      400
+    ],
+    "half_width_months": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "n_combinations": 25,
+    "n_combinations_all_same": 16,
+    "combinations": [
+      {
+        "min_cases": 50,
+        "half_width_months": 1,
+        "same_phases_as_rule": {
+          "Canada": false,
+          "Mexico": false,
+          "United States": false
+        },
+        "all_same": false,
+        "phases_where_different": {
+          "Canada": [
+            "growth 2024-12 to 2025-05",
+            "decline 2025-05 to 2025-10",
+            "growth 2025-10 to 2025-11",
+            "decline 2025-11 to 2025-12",
+            "growth 2025-12 to 2026-03",
+            "decline 2026-03 to 2026-09"
+          ],
+          "Mexico": [
+            "growth 2025-01 to 2025-04",
+            "decline 2025-04 to 2025-05",
+            "growth 2025-05 to 2025-06",
+            "decline 2025-06 to 2025-10",
+            "growth 2025-10 to 2026-02",
+            "decline 2026-02 to 2026-09"
+          ],
+          "United States": [
+            "growth 2024-12 to 2025-03",
+            "decline 2025-03 to 2025-07",
+            "growth 2025-07 to 2025-09",
+            "decline 2025-09 to 2025-10",
+            "growth 2025-10 to 2026-01",
+            "decline 2026-01 to 2026-02",
+            "growth 2026-02 to 2026-03",
+            "decline 2026-03 to 2026-04",
+            "growth (ongoing) 2026-04 to 2026-09"
+          ]
+        }
+      },
+      {
+        "min_cases": 50,
+        "half_width_months": 2,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 50,
+        "half_width_months": 3,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 50,
+        "half_width_months": 4,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 50,
+        "half_width_months": 5,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 100,
+        "half_width_months": 1,
+        "same_phases_as_rule": {
+          "Canada": false,
+          "Mexico": false,
+          "United States": false
+        },
+        "all_same": false,
+        "phases_where_different": {
+          "Canada": [
+            "growth 2024-12 to 2025-05",
+            "decline 2025-05 to 2025-10",
+            "growth 2025-10 to 2025-11",
+            "decline 2025-11 to 2025-12",
+            "growth 2025-12 to 2026-03",
+            "decline 2026-03 to 2026-09"
+          ],
+          "Mexico": [
+            "growth 2025-01 to 2025-04",
+            "decline 2025-04 to 2025-05",
+            "growth 2025-05 to 2025-06",
+            "decline 2025-06 to 2025-10",
+            "growth 2025-10 to 2026-02",
+            "decline 2026-02 to 2026-09"
+          ],
+          "United States": [
+            "growth 2024-12 to 2025-03",
+            "decline 2025-03 to 2025-07",
+            "growth 2025-07 to 2025-09",
+            "decline 2025-09 to 2025-10",
+            "growth 2025-10 to 2026-01",
+            "decline 2026-01 to 2026-02",
+            "growth 2026-02 to 2026-03",
+            "decline 2026-03 to 2026-04",
+            "growth (ongoing) 2026-04 to 2026-09"
+          ]
+        }
+      },
+      {
+        "min_cases": 100,
+        "half_width_months": 2,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 100,
+        "half_width_months": 3,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 100,
+        "half_width_months": 4,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 100,
+        "half_width_months": 5,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 200,
+        "half_width_months": 1,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": false,
+          "United States": false
+        },
+        "all_same": false,
+        "phases_where_different": {
+          "Mexico": [
+            "growth 2025-01 to 2025-04",
+            "decline 2025-04 to 2025-05",
+            "growth 2025-05 to 2025-06",
+            "decline 2025-06 to 2025-10",
+            "growth 2025-10 to 2026-02",
+            "decline 2026-02 to 2026-09"
+          ],
+          "United States": [
+            "growth 2024-12 to 2025-03",
+            "decline 2025-03 to 2025-07",
+            "growth 2025-07 to 2026-01",
+            "decline 2026-01 to 2026-02",
+            "growth 2026-02 to 2026-03",
+            "decline 2026-03 to 2026-04",
+            "growth (ongoing) 2026-04 to 2026-09"
+          ]
+        }
+      },
+      {
+        "min_cases": 200,
+        "half_width_months": 2,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 200,
+        "half_width_months": 3,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 200,
+        "half_width_months": 4,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 200,
+        "half_width_months": 5,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 300,
+        "half_width_months": 1,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": false,
+          "United States": false
+        },
+        "all_same": false,
+        "phases_where_different": {
+          "Mexico": [
+            "growth 2025-01 to 2025-04",
+            "decline 2025-04 to 2025-05",
+            "growth 2025-05 to 2025-06",
+            "decline 2025-06 to 2025-10",
+            "growth 2025-10 to 2026-02",
+            "decline 2026-02 to 2026-09"
+          ],
+          "United States": [
+            "growth 2024-12 to 2025-03",
+            "decline 2025-03 to 2025-07",
+            "growth 2025-07 to 2026-01",
+            "decline 2026-01 to 2026-02",
+            "growth 2026-02 to 2026-03",
+            "decline 2026-03 to 2026-04",
+            "growth (ongoing) 2026-04 to 2026-09"
+          ]
+        }
+      },
+      {
+        "min_cases": 300,
+        "half_width_months": 2,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 300,
+        "half_width_months": 3,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 300,
+        "half_width_months": 4,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 300,
+        "half_width_months": 5,
+        "same_phases_as_rule": {
+          "Canada": true,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": true,
+        "phases_where_different": {}
+      },
+      {
+        "min_cases": 400,
+        "half_width_months": 1,
+        "same_phases_as_rule": {
+          "Canada": false,
+          "Mexico": false,
+          "United States": false
+        },
+        "all_same": false,
+        "phases_where_different": {
+          "Canada": [
+            "growth 2024-12 to 2025-05",
+            "decline 2025-05 to 2026-09"
+          ],
+          "Mexico": [
+            "growth 2025-01 to 2025-04",
+            "decline 2025-04 to 2025-05",
+            "growth 2025-05 to 2025-06",
+            "decline 2025-06 to 2025-10",
+            "growth 2025-10 to 2026-02",
+            "decline 2026-02 to 2026-09"
+          ],
+          "United States": [
+            "growth 2024-12 to 2025-03",
+            "decline 2025-03 to 2025-07",
+            "growth 2025-07 to 2026-01",
+            "decline 2026-01 to 2026-02",
+            "growth 2026-02 to 2026-03",
+            "decline 2026-03 to 2026-04",
+            "growth (ongoing) 2026-04 to 2026-09"
+          ]
+        }
+      },
+      {
+        "min_cases": 400,
+        "half_width_months": 2,
+        "same_phases_as_rule": {
+          "Canada": false,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": false,
+        "phases_where_different": {
+          "Canada": [
+            "growth 2024-12 to 2025-05",
+            "decline 2025-05 to 2026-09"
+          ]
+        }
+      },
+      {
+        "min_cases": 400,
+        "half_width_months": 3,
+        "same_phases_as_rule": {
+          "Canada": false,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": false,
+        "phases_where_different": {
+          "Canada": [
+            "growth 2024-12 to 2025-05",
+            "decline 2025-05 to 2026-09"
+          ]
+        }
+      },
+      {
+        "min_cases": 400,
+        "half_width_months": 4,
+        "same_phases_as_rule": {
+          "Canada": false,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": false,
+        "phases_where_different": {
+          "Canada": [
+            "growth 2024-12 to 2025-05",
+            "decline 2025-05 to 2026-09"
+          ]
+        }
+      },
+      {
+        "min_cases": 400,
+        "half_width_months": 5,
+        "same_phases_as_rule": {
+          "Canada": false,
+          "Mexico": true,
+          "United States": true
+        },
+        "all_same": false,
+        "phases_where_different": {
+          "Canada": [
+            "growth 2024-12 to 2025-05",
+            "decline 2025-05 to 2026-09"
+          ]
+        }
+      }
+    ]
+  },
   "coverage_2019_2025": {
     "MCV1": {
       "Canada": {

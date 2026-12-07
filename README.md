@@ -36,6 +36,7 @@ The scripts overwrite the files in `results/`. If the run reproduces the publish
 | Table S5 | `tables/robustness.tex` | `analyze_north_america.py` |
 | Section S2 | `results.json` | `analyze_north_america.py` |
 | Text of Results | `results_resurgence.json` | `analyze_resurgence.py` |
+| Sensitivity of the phase rule | `results_resurgence.json` (key `peak_rule_sensitivity`) | `analyze_resurgence.py` |
 
 Table S1 lists the input files in `data/` with their checksums.
 
