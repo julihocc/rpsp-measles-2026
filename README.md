@@ -1,6 +1,6 @@
-# Measles resurgence in Canada, Mexico and the United States, 2025-2026
+# Reproducible analysis of measles surveillance data, North America, 2025-2026
 
-Code and data to reproduce every number, table and figure of the article "Measles Resurgence in Canada, Mexico and the United States, 2025–2026, from Open Surveillance Data" and of its supplementary material.
+Code and data to reproduce every number, table and figure of an article on measles in Canada, Mexico and the United States in 2025-2026, and of its supplementary material. The article's title and full reference will be added here on publication.
 
 The analysis uses archived copies of openly available files: WHO's provisional monthly measles surveillance data, WHO's annual reported cases, Our World in Data (OWID) series of reported cases, vaccine coverage and population, and national totals compiled from the public health agencies of the three countries. Nothing is downloaded when the analysis runs.
 
