@@ -1,5 +1,5 @@
 """
-Monthly analysis of the 2025-2026 measles resurgence in Canada, Mexico and the United States.
+Monthly analysis of measles surveillance data for Canada, Mexico and the United States, 2025-2026.
 
 Inputs are the archived, checksummed files in data/; nothing is downloaded:
 - WHO provisional monthly measles file (who_measles_monthly_20261107.xlsx): monthly cases.
@@ -18,9 +18,8 @@ Method, fixed before looking at the fits:
   trough between two peaks is the lowest month between them; after the last peak it is the lowest
   month to the window end. Ties go to the later month. Growth runs from a trough to the next peak,
   decline from a peak to the next trough. If the window ends above the last trough, the months
-  from that trough to the end form an ongoing growth phase. If two months no more than three
-  months apart tie for the largest value, the earlier one is the peak (no such tie occurs in the
-  window).
+  from that trough to the end form an ongoing growth phase. If a month ties with a peak no more
+  than three months earlier, only the earlier month is a peak (no such tie occurs in the window).
 - Each phase is fitted with a quasi-Poisson log-linear model of monthly cases on the mid-month
   date, with log(days in month) as offset. The slope r is the daily growth rate; 95% intervals use
   the Pearson dispersion and a t distribution with n - 2 degrees of freedom.

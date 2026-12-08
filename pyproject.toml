@@ -1,7 +1,7 @@
 [project]
 name = "rpsp-measles-2026"
 version = "1.0.0"
-description = "Code and data to reproduce the analysis of the 2025-2026 measles resurgence in Canada, Mexico and the United States"
+description = "Reproducible analysis of measles surveillance data, North America, 2025-2026"
 readme = "README.md"
 license = "MIT"
 requires-python = "==3.12.10"
