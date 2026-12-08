@@ -1,6 +1,6 @@
-# Measles resurgence in Canada, Mexico and the United States, 2025-2026
+# Reproducible analysis of measles surveillance data, North America, 2025-2026
 
-Code and data to reproduce every number, table and figure of the article "Measles Resurgence in Canada, Mexico and the United States, 2025–2026, from Open Surveillance Data" and of its supplementary material.
+Code and data to reproduce every number, table and figure of an article on measles in Canada, Mexico and the United States in 2025-2026, and of its supplementary material. The article's title and full reference will be added here on publication.
 
 The analysis uses archived copies of openly available files: WHO's provisional monthly measles surveillance data, WHO's annual reported cases, Our World in Data (OWID) series of reported cases, vaccine coverage and population, and national totals compiled from the public health agencies of the three countries. Nothing is downloaded when the analysis runs.
 
@@ -36,6 +36,7 @@ The scripts overwrite the files in `results/`. If the run reproduces the publish
 | Table S5 | `tables/robustness.tex` | `analyze_north_america.py` |
 | Section S2 | `results.json` | `analyze_north_america.py` |
 | Text of Results | `results_resurgence.json` | `analyze_resurgence.py` |
+| Sensitivity of the phase rule | `results_resurgence.json` (key `peak_rule_sensitivity`) | `analyze_resurgence.py` |
 
 Table S1 lists the input files in `data/` with their checksums.
 

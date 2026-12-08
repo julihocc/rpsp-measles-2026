@@ -1,5 +1,5 @@
 """
-Monthly analysis of the 2025-2026 measles resurgence in Canada, Mexico and the United States.
+Monthly analysis of measles surveillance data for Canada, Mexico and the United States, 2025-2026.
 
 Inputs are the archived, checksummed files in data/; nothing is downloaded:
 - WHO provisional monthly measles file (who_measles_monthly_20261107.xlsx): monthly cases.
@@ -18,7 +18,8 @@ Method, fixed before looking at the fits:
   trough between two peaks is the lowest month between them; after the last peak it is the lowest
   month to the window end. Ties go to the later month. Growth runs from a trough to the next peak,
   decline from a peak to the next trough. If the window ends above the last trough, the months
-  from that trough to the end form an ongoing growth phase.
+  from that trough to the end form an ongoing growth phase. If a month ties with a peak no more
+  than three months earlier, only the earlier month is a peak (no such tie occurs in the window).
 - Each phase is fitted with a quasi-Poisson log-linear model of monthly cases on the mid-month
   date, with log(days in month) as offset. The slope r is the daily growth rate; 95% intervals use
   the Pearson dispersion and a t distribution with n - 2 degrees of freedom.
@@ -27,6 +28,11 @@ Method, fixed before looking at the fits:
   12 days, Vink et al. 2014).
 - The file is provisional (reported to WHO as of October 2026), so every phase is refitted with the
   window ending in July 2026, leaving out August and September 2026.
+
+Sensitivity of the rule, added after the fits and not part of the rule: the phases are identified
+again for every combination of a threshold of 50, 100, 200, 300 or 400 cases and a half-width of
+1 to 5 months, and their first and last months are compared with those of the rule above
+(results_resurgence.json, key peak_rule_sensitivity). Nothing is fitted again.
 
 Outputs under results/: tables/resurgence_*.tex, figures/fig_monthly.pdf and
 results_resurgence.json. Run scripts/analyze_north_america.py first: the 1980s and 2010s rates
@@ -61,6 +67,7 @@ ISO = {"CAN": "Canada", "MEX": "Mexico", "USA": "United States"}
 WINDOW = ("2024-10-31", "2026-09-30")
 SENSITIVITY_END = "2026-07-31"
 PEAK_MIN, HALF_WIDTH = 100, 3
+SENSITIVITY_PEAK_MIN, SENSITIVITY_HALF_WIDTH = (50, 100, 200, 300, 400), (1, 2, 3, 4, 5)
 TG_DAYS = (10, 12, 14)
 CASES_SNAPSHOT, POP_SNAPSHOT, WHO_SNAPSHOT = "20261101", "20261107", "20261107"
 
@@ -100,18 +107,23 @@ def last_argmin(v: np.ndarray, a: int, b: int) -> int:
     return a + int(np.flatnonzero(seg == seg.min())[-1])
 
 
-def find_peaks(v: np.ndarray) -> list[int]:
+def find_peaks(v: np.ndarray, peak_min: float = PEAK_MIN, half_width: int = HALF_WIDTH) -> list[int]:
+    """Positions of the peaks: at least peak_min cases and the largest within half_width months.
+
+    The neighbourhood is cut at the ends of the window. A month no more than half_width months
+    after a peak can pass the test only by tying with it; the earlier month is then the peak.
+    """
     peaks = []
     for i in range(len(v) - 1):  # the last month cannot be a peak: the next month is unknown
-        lo, hi = max(0, i - HALF_WIDTH), min(len(v), i + HALF_WIDTH + 1)
-        if v[i] >= PEAK_MIN and v[i] == v[lo:hi].max() and not (peaks and i - peaks[-1] <= HALF_WIDTH):
+        lo, hi = max(0, i - half_width), min(len(v), i + half_width + 1)
+        if v[i] >= peak_min and v[i] == v[lo:hi].max() and not (peaks and i - peaks[-1] <= half_width):
             peaks.append(i)
     return peaks
 
 
-def find_phases(v: np.ndarray) -> list[dict]:
+def find_phases(v: np.ndarray, peak_min: float = PEAK_MIN, half_width: int = HALF_WIDTH) -> list[dict]:
     """Growth and decline phases (start and end positions, inclusive) from the rule in the docstring."""
-    n, peaks = len(v), find_peaks(v)
+    n, peaks = len(v), find_peaks(v, peak_min, half_width)
     if not peaks:
         return []
     troughs = [last_argmin(v, 0, peaks[0])]
@@ -173,6 +185,29 @@ def phases_for(series: dict[str, pd.Series], end: str) -> list[dict]:
             rows.append({"country": ISO[iso], "iso": iso, "wave": ph["wave"], "phase": ph["phase"],
                          "i0": ph["i0"], "i1": ph["i1"], **fit})
     return rows
+
+
+def rule_sensitivity(series: dict[str, pd.Series]) -> dict:
+    """Phases under other thresholds and half-widths, compared with those of the rule (months only)."""
+    def months(s: pd.Series, peak_min: float, half_width: int) -> list[str]:
+        return [f"{ph['phase']} {str(s.index[ph['i0']].date())[:7]} to {str(s.index[ph['i1']].date())[:7]}"
+                for ph in find_phases(s.to_numpy(dtype=float), peak_min, half_width)]
+
+    main = {iso: months(s, PEAK_MIN, HALF_WIDTH) for iso, s in series.items()}
+    combinations = []
+    for peak_min in SENSITIVITY_PEAK_MIN:
+        for half_width in SENSITIVITY_HALF_WIDTH:
+            found = {iso: months(s, peak_min, half_width) for iso, s in series.items()}
+            same = {ISO[iso]: found[iso] == main[iso] for iso in series}
+            combinations.append({
+                "min_cases": peak_min, "half_width_months": half_width,
+                "same_phases_as_rule": same, "all_same": all(same.values()),
+                "phases_where_different": {ISO[iso]: found[iso] for iso in series if not same[ISO[iso]]},
+            })
+    return {"min_cases": list(SENSITIVITY_PEAK_MIN), "half_width_months": list(SENSITIVITY_HALF_WIDTH),
+            "n_combinations": len(combinations),
+            "n_combinations_all_same": sum(c["all_same"] for c in combinations),
+            "combinations": combinations}
 
 
 # --- Output helpers -------------------------------------------------------------------------
@@ -309,6 +344,7 @@ def main(data_dir: Path = DATA, out_dir: Path = RESULTS) -> None:
     main_rows = phases_for(series, WINDOW[1])
     sens_rows = phases_for(series, SENSITIVITY_END)
     res["phases"], res["phases_to_july_2026"] = main_rows, sens_rows
+    res["peak_rule_sensitivity"] = rule_sensitivity(series)
     sens = {(r["country"], r["wave"], r["phase"]): r for r in sens_rows}
     tex_rows = []
     for r in main_rows:
@@ -395,6 +431,10 @@ def main(data_dir: Path = DATA, out_dir: Path = RESULTS) -> None:
     print("--- to July 2026")
     for r in sens_rows:
         print(r["country"], r["wave"], r["phase"], r["first"], r["last"], f"{pct_week(r['r_per_day']):+.1f}%/wk")
+    print("--- rule sensitivity: threshold, half-width, countries whose phases differ")
+    for c in res["peak_rule_sensitivity"]["combinations"]:
+        differ = [k for k, v in c["same_phases_as_rule"].items() if not v]
+        print(c["min_cases"], c["half_width_months"], ", ".join(differ) if differ else "same")
 
 
 if __name__ == "__main__":
