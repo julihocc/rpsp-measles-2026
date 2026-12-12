@@ -218,6 +218,9 @@ def num(v: float) -> str:
 
 def signed(v: float) -> str:
     """Signed number with one decimal for LaTeX text, with a typeset minus sign."""
+    v = round(v, 1) + 0.0
+    if v == 0:
+        return "0.0"
     s = f"{v:+.1f}"
     return "$-$" + s[1:] if s.startswith("-") else s
 
@@ -379,8 +382,8 @@ def main(data_dir: Path = DATA, out_dir: Path = RESULTS) -> None:
         tex_rows, "lllrrrrr", wide=True,
         note=("Phases follow the mechanical rule in Section~\\ref{sec:methods}. \\% per week: change in "
               "monthly cases per week, $100(e^{7r}-1)$, from a quasi-Poisson log-linear fit with the days in the "
-              "month as offset; the 95\\% confidence interval (CI) is conditional on the phase, whose first and "
-              "last months were chosen from the same data; $T_2$: doubling (growth) or halving (decline) time. "
+              "month as offset, with a 95\\% confidence interval (CI) conditional on the phase (whose first and "
+              "last months were chosen from the same data); $T_2$: doubling (growth) or halving (decline) time. "
               "$R$: reproduction number per generation, $e^{rT_g}$, for a fixed generation interval $T_g$; the "
               "range runs from the lowest to the highest of the point estimates for $T_g$ of "
               f"{', '.join(str(t) for t in TG_DAYS[:-1])} and {TG_DAYS[-1]} days. "
