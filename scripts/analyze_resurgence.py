@@ -217,8 +217,8 @@ def num(v: float) -> str:
 
 
 def signed(v: float) -> str:
-    """Rounded signed number for LaTeX text, with a typeset minus sign."""
-    s = f"{v:+.0f}"
+    """Signed number with one decimal for LaTeX text, with a typeset minus sign."""
+    s = f"{v:+.1f}"
     return "$-$" + s[1:] if s.startswith("-") else s
 
 
@@ -334,7 +334,7 @@ def main(data_dir: Path = DATA, out_dir: Path = RESULTS) -> None:
         "tab:rates",
         ["Country", "1980--1989", "2010--2019", "2025", "Jan--Sep 2026"],
         tex_rows, "lrrrr",
-        note=("Cases: WHO series (Canada, Mexico) and CDC-sourced US series (United States) to 2025; WHO "
+        note=("Cases: WHO series (Canada, Mexico) and US series (United States) to 2025; WHO "
               f"provisional monthly data for 2026 (as of {as_of}). The 2026 column covers nine months. The "
               f"CDC total for 2026 to date is {num(us['cdc_2026_to_date'])} ({us['rate_cdc_2026_to_date']:.3g} per "
               "100,000). Population: UN World Population Prospects 2024, medium-variant projection for 2025 and 2026."),
@@ -379,8 +379,11 @@ def main(data_dir: Path = DATA, out_dir: Path = RESULTS) -> None:
         tex_rows, "lllrrrrr", wide=True,
         note=("Phases follow the mechanical rule in Section~\\ref{sec:methods}. \\% per week: change in "
               "monthly cases per week, $100(e^{7r}-1)$, from a quasi-Poisson log-linear fit with the days in the "
-              "month as offset; $T_2$: doubling (growth) or halving (decline) time. $R$: reproduction number per "
-              f"generation, $e^{{rT_g}}$, for a fixed generation interval $T_g$ of {TG_DAYS[0]}--{TG_DAYS[-1]} days. "
+              "month as offset; the 95\\% confidence interval (CI) is conditional on the phase, whose first and "
+              "last months were chosen from the same data; $T_2$: doubling (growth) or halving (decline) time. "
+              "$R$: reproduction number per generation, $e^{rT_g}$, for a fixed generation interval $T_g$; the "
+              "range runs from the lowest to the highest of the point estimates for $T_g$ of "
+              f"{', '.join(str(t) for t in TG_DAYS[:-1])} and {TG_DAYS[-1]} days. "
               "To Jul 2026: the same fit with August and September 2026 left out (``same'' if the phase ends "
               "before August 2026; otherwise \\% per week and the new last month)."),
     )
