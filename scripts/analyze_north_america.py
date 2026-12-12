@@ -307,7 +307,7 @@ def write_shared_outputs(res: dict, fr: dict, out_dir: Path) -> None:
               tab / "association.tex",
               "Spearman correlation between annual reported cases and MCV1 coverage, "
               "with a 95\\% moving-block bootstrap interval (blocks of three consecutive years, 5000 resamples). "
-              "WHO series for each country; the last two rows use the OWID US series. Ecological and descriptive.",
+              "WHO series for each country; the last two rows use the US series. Ecological and descriptive.",
               "tab:assoc", "lrrrr")
     tex_table(pd.DataFrame([{"Country": r["Country"], "Analysis": r["Analysis"], "n": r["n"],
                              "Spearman rho": tex_num(r["rho"]),
@@ -329,7 +329,7 @@ def write_shared_outputs(res: dict, fr: dict, out_dir: Path) -> None:
                 label=f"{c} (WHO series)")
     s = cdc
     ax.plot(s.index, (s.values + 1) / popw.loc[s.index, "United States"].values * 1e5, ls="--", color="k",
-            lw=1.2, label="United States (OWID US series)")
+            lw=1.2, label="United States (US series)")
     ax.set_yscale("log")
     ax.set_xlabel("Year")
     ax.set_ylabel("(Reported cases + 1) per 100 000 (log scale)")
